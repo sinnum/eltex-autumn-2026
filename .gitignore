@@ -10,14 +10,18 @@ chat
 pc_app
 permissions
 udpchat
+sniffer
 ip
+client
+server
 a.out
 *.exe
 
 *.copy
 test*.txt
 file*.txt
-
+capture_chat.txt
+capture_dns.txt
 *_data
 *_sync
 mypipe
