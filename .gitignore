@@ -1,6 +1,9 @@
 *.o
 *.obj
 
+client_app
+server_app
+taxi
 phonebook
 phonebook_app
 calc
