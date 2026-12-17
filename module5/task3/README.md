@@ -22,22 +22,26 @@
 
 ## Функции
 
-```get_active_tty()
+```
+get_active_tty()
 ```
 
 Возвращает struct tty_struct * активной виртуальной консоли. Используется, чтобы на каждом тике адресовать LED-команду именно в текущую консоль
 
-```set_leds(int val)
+```
+set_leds(int val)
 ```
 
 отправляет KDSETLED(val) в tty->ops->ioctl активной консоли
 
-```my_timer_func(struct timer_list *t)
+```
+my_timer_func(struct timer_list *t)
 ```
 
 колбэк таймера: вызывает set_leds(phase ? 0 : led_mask), инвертирует phase, перевзводит таймер через mod_timer
 
-```foo_show(...)
+```
+foo_show(...)
 ```
 
 Обработчик чтения файла /sys/kernel/systest/test. Возвращает текущую маску led_mask в текстовом виде
@@ -49,8 +53,9 @@
 
 Возвращает count при успехе или -EINVAL при неверном вводе.
 
-```sys_init(void) (__init)
-	sys_exit(void) (__exit)
+```
+sys_init(void) (__init)
+sys_exit(void) (__exit)
 ```
 
 Точки входа модуля
