@@ -1,0 +1,24 @@
+vboxuser@ns1:~/Eltex2/m2/6.1 list (static)$ make
+gcc -Wall -Wextra -std=c11 -g -c main.c -o main.o
+gcc -Wall -Wextra -std=c11 -g -c phonebook.c -o phonebook.o
+ar rcs libphonebook.a phonebook.o
+gcc -Wall -Wextra -std=c11 -g -o phonebook main.o -L. -lphonebook
+vboxuser@ns1:~/Eltex2/m2/6.1 list (static)$ ar t libphonebook.a
+phonebook.o
+vboxuser@ns1:~/Eltex2/m2/6.1 list (static)$ nm libphonebook.a
+
+phonebook.o:
+0000000000000105 t compare_contacts
+                 U free
+0000000000000157 t insert_sorted
+                 U malloc
+0000000000000298 T phonebook_add
+0000000000000422 T phonebook_delete
+0000000000000550 T phonebook_edit
+0000000000000047 T phonebook_free
+00000000000003bd T phonebook_get
+0000000000000000 T phonebook_init
+                 U strcmp
+vboxuser@ns1:~/Eltex2/m2/6.1 list (static)$ ls               
+libphonebook.a  main.o    phonebook    phonebook.h
+main.c          Makefile  phonebook.c  phonebook.o

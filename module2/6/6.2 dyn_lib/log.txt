@@ -1,0 +1,19 @@
+vboxuser@ns1:~/Eltex2/m2/6.2 list (dynamic)$ file libphonebook.so
+libphonebook.so: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, BuildID[sha1]=5977e17f688698aeb00a2dfec378649139e758cc, with debug_info, not stripped
+vboxuser@ns1:~/Eltex2/m2/6.2 list (dynamic)$ ldd phonebook
+	linux-vdso.so.1 (0x00007ffc51bfc000)
+	libphonebook.so => /home/vboxuser/Eltex2/m2/6.2 list (dynamic)/./libphonebook.so (0x0000774eca6e5000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x0000774eca400000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000774eca6f1000)
+vboxuser@ns1:~/Eltex2/m2/6.2 list (dynamic)$ nm -D --defined-only libphonebook.so
+0000000000001431 T phonebook_add
+00000000000015bb T phonebook_delete
+00000000000016e9 T phonebook_edit
+00000000000011e0 T phonebook_free
+0000000000001556 T phonebook_get
+0000000000001199 T phonebook_init
+vboxuser@ns1:~/Eltex2/m2/6.2 list (dynamic)$ readelf -d phonebook | grep -E 'NEEDED|RPATH|RUNPATH'
+ 0x0000000000000001 (NEEDED)             Shared library: [libphonebook.so]
+ 0x0000000000000001 (NEEDED)             Shared library: [libc.so.6]
+ 0x000000000000001d (RUNPATH)            Library runpath: [$ORIGIN]
+
